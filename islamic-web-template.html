@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nur Ilmu — Kajian Islam & Artikel Edukasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #042C53;
+    --blue: #185FA5;
+    --blue-mid: #378ADD;
+    --blue-light: #B5D4F4;
+    --blue-pale: #E6F1FB;
+    --white: #ffffff;
+    --gray-100: #f4f6f9;
+    --gray-400: #8b9ab0;
+    --gray-700: #3a4a5c;
+    --gold: #BA7517;
+    --gold-light: #FAC775;
+    --gold-pale: #FAEEDA;
+    --serif: 'Amiri', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', sans-serif;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  body {
+    font-family: var(--sans);
+    color: var(--navy);
+    background: var(--white);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .logo-text {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--white);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    color: var(--blue-light);
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: block;
+    line-height: 1;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 4px;
+  }
+
+  nav a {
+    color: var(--blue-light);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+    letter-spacing: 0.2px;
+  }
+
+  nav a:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+  nav a.active { background: var(--blue); color: var(--white); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    font-weight: 600 !important;
+    padding: 8px 18px !important;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 80px 40px 90px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(55,138,221,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -60px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(186,117,23,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-arabic {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+    direction: rtl;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span { color: var(--gold-light); }
+
+  .hero p {
+    color: var(--blue-light);
+    font-size: 16px;
+    font-weight: 300;
+    max-width: 480px;
+    margin-bottom: 32px;
+    line-height: 1.8;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid rgba(181,212,244,0.4);
+    transition: background 0.2s;
+  }
+
+  .btn-outline:hover { background: rgba(255,255,255,0.07); }
+
+  /* hero card */
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(181,212,244,0.15);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+
+  .hero-card-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--gold-light);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .hadis-text {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--white);
+    line-height: 1.7;
+    direction: rtl;
+    margin-bottom: 12px;
+  }
+
+  .hadis-rawi {
+    font-size: 12.5px;
+    color: var(--blue-light);
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .stat {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid rgba(181,212,244,0.1);
+  }
+
+  .stat-num {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--gold-light);
+    font-family: var(--serif);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--blue-light);
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--blue);
+    padding: 10px 40px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .ticker-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--blue-pale);
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 48px;
+    animation: scroll 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    font-size: 13px;
+    color: var(--white);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ticker-item::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    flex-shrink: 0;
+  }
+
+  /* MAIN CONTENT */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--blue);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .section-desc {
+    color: var(--gray-400);
+    font-size: 15px;
+    max-width: 520px;
+    margin-bottom: 36px;
+  }
+
+  /* KATEGORI */
+  .kategori-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 60px;
+  }
+
+  .kat-card {
+    background: var(--blue-pale);
+    border: 1px solid var(--blue-light);
+    border-radius: var(--radius-lg);
+    padding: 22px 18px;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+
+  .kat-card:hover {
+    background: var(--blue-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(24,95,165,0.12);
+  }
+
+  .kat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--white);
+  }
+
+  .kat-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .kat-count {
+    font-size: 11.5px;
+    color: var(--blue);
+  }
+
+  /* ARTIKEL GRID */
+  .articles-section { margin-bottom: 60px; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .see-all {
+    font-size: 13.5px;
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+
+  .see-all:hover { gap: 10px; }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .article-card {
+    background: var(--white);
+    border: 1px solid #dde8f4;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(24,95,165,0.1);
+  }
+
+  .article-card.featured {
+    grid-column: span 2;
+  }
+
+  .card-img {
+    height: 180px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .article-card.featured .card-img { height: 240px; }
+
+  .card-img-arabic {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: rgba(255,255,255,0.15);
+    text-align: center;
+    line-height: 1.6;
+    direction: rtl;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .card-img-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 26px;
+    color: var(--gold-light);
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .card-tag {
+    background: var(--blue-pale);
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .card-date {
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .article-card.featured .card-title { font-size: 22px; }
+
+  .card-excerpt {
+    font-size: 13.5px;
+    color: var(--gray-700);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .author-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .author-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .card-read {
+    font-size: 12px;
+    color: var(--gray-400);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* KAJIAN */
+  .kajian-section { margin-bottom: 60px; }
+
+  .kajian-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .kajian-card {
+    background: var(--blue-pale);
+    border: 1px solid var(--blue-light);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .kajian-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(24,95,165,0.1);
+  }
+
+  .kajian-card.live {
+    background: var(--navy);
+    border-color: var(--blue);
+  }
+
+  .kajian-num {
+    width: 48px;
+    height: 48px;
+    background: var(--blue);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .kajian-card.live .kajian-num {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .kajian-body { flex: 1; min-width: 0; }
+
+  .kajian-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--blue);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .kajian-card.live .kajian-label { color: var(--gold-light); }
+
+  .kajian-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+
+  .kajian-card.live .kajian-title { color: var(--white); }
+
+  .kajian-info {
+    font-size: 12.5px;
+    color: var(--gray-400);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .kajian-card.live .kajian-info { color: var(--blue-light); }
+
+  .live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(239,159,39,0.18);
+    color: var(--gold-light);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .live-dot::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: linear-gradient(135deg, var(--navy) 0%, #0a3d6b 100%);
+    border-radius: var(--radius-lg);
+    padding: 52px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .newsletter::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(55,138,221,0.12);
+    pointer-events: none;
+  }
+
+  .nl-arabic {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    direction: rtl;
+  }
+
+  .nl-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .nl-desc {
+    font-size: 14px;
+    color: var(--blue-light);
+    max-width: 400px;
+    line-height: 1.7;
+  }
+
+  .nl-form {
+    display: flex;
+    gap: 10px;
+    min-width: 320px;
+  }
+
+  .nl-input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(181,212,244,0.25);
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+    font-size: 14px;
+    font-family: var(--sans);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .nl-input::placeholder { color: rgba(181,212,244,0.5); }
+  .nl-input:focus { border-color: var(--gold-light); }
+
+  .nl-submit {
+    padding: 12px 22px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+    font-family: var(--sans);
+  }
+
+  .nl-submit:hover { opacity: 0.88; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 56px 40px 28px;
+    color: var(--blue-light);
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand .logo-text { font-size: 22px; }
+
+  .footer-tagline {
+    font-size: 13.5px;
+    color: rgba(181,212,244,0.7);
+    margin-top: 12px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    max-width: 240px;
+  }
+
+  .footer-arabic {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--gold-light);
+    direction: rtl;
+    margin-top: 4px;
+  }
+
+  .footer-col h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col li { margin-bottom: 10px; }
+
+  .footer-col a {
+    color: rgba(181,212,244,0.7);
+    text-decoration: none;
+    font-size: 13.5px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(181,212,244,0.12);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-copy {
+    font-size: 12.5px;
+    color: rgba(181,212,244,0.5);
+  }
+
+  .footer-langs {
+    display: flex;
+    gap: 8px;
+  }
+
+  .lang-btn {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(181,212,244,0.2);
+    background: transparent;
+    color: rgba(181,212,244,0.6);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: var(--sans);
+  }
+
+  .lang-btn:hover, .lang-btn.active { background: rgba(181,212,244,0.1); color: var(--white); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">ن</div>
+    <div>
+      <span class="logo-text">Nur Ilmu</span>
+      <span class="logo-sub">Kajian Islam & Edukasi</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#" class="active">Beranda</a></li>
+    <li><a href="#">Kajian</a></li>
+    <li><a href="#">Artikel</a></li>
+    <li><a href="#">Tafsir</a></li>
+    <li><a href="#">Ulama</a></li>
+    <li><a href="#" class="nav-cta">Daftar Gratis</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-arabic">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <h1>Mendalami <span>Islam</span> dengan<br>Ilmu yang Benar</h1>
+      <p>Platform kajian Islam dan artikel edukasi berbasis Al-Qur'an dan Hadits. Bersama para ulama terpercaya untuk generasi yang kuat aqidah dan akhlaqnya.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary">Mulai Belajar</a>
+        <a href="#" class="btn-outline">Jadwal Kajian →</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Hadits Hari Ini</div>
+      <div class="hadis-text">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</div>
+      <div class="hadis-rawi">HR. Ibnu Majah — Shahih</div>
+      <div style="font-size: 14px; color: #B5D4F4; font-style: italic; margin-bottom: 20px; line-height: 1.6;">
+        "Menuntut ilmu adalah kewajiban bagi setiap Muslim."
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">1.2K+</div>
+          <div class="stat-label">Artikel Kajian</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">340+</div>
+          <div class="stat-label">Video Kuliah</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">85K</div>
+          <div class="stat-label">Pengguna Aktif</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">48</div>
+          <div class="stat-label">Ulama Pengajar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-label">Terbaru</span>
+  <div class="ticker-track">
+    <span class="ticker-item">Kajian Tafsir Surah Al-Baqarah — Seri 12 Telah Diterbitkan</span>
+    <span class="ticker-item">Webinar Fiqih Muamalah Kontemporer — Sabtu, 14 Juni 2026</span>
+    <span class="ticker-item">Artikel Baru: Adab Menuntut Ilmu dalam Islam</span>
+    <span class="ticker-item">Kajian Aqidah Ahlussunnah — Live Malam Ini Pukul 20.00 WIB</span>
+    <span class="ticker-item">Kajian Tafsir Surah Al-Baqarah — Seri 12 Telah Diterbitkan</span>
+    <span class="ticker-item">Webinar Fiqih Muamalah Kontemporer — Sabtu, 14 Juni 2026</span>
+    <span class="ticker-item">Artikel Baru: Adab Menuntut Ilmu dalam Islam</span>
+    <span class="ticker-item">Kajian Aqidah Ahlussunnah — Live Malam Ini Pukul 20.00 WIB</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- KATEGORI -->
+  <div class="section-label">Jelajahi Topik</div>
+  <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:24px;">
+    <div class="section-title" style="margin-bottom:0;">Kategori Kajian</div>
+    <a href="#" class="see-all">Semua Kategori →</a>
+  </div>
+  <div class="kategori-grid">
+    <a href="#" class="kat-card">
+      <div class="kat-icon">ق</div>
+      <div class="kat-name">Al-Qur'an & Tafsir</div>
+      <div class="kat-count">284 artikel</div>
+    </a>
+    <a href="#" class="kat-card">
+      <div class="kat-icon">ح</div>
+      <div class="kat-name">Hadits & Sunnah</div>
+      <div class="kat-count">196 artikel</div>
+    </a>
+    <a href="#" class="kat-card">
+      <div class="kat-icon">ف</div>
+      <div class="kat-name">Fiqih Islam</div>
+      <div class="kat-count">312 artikel</div>
+    </a>
+    <a href="#" class="kat-card">
+      <div class="kat-icon">ع</div>
+      <div class="kat-name">Aqidah & Tauhid</div>
+      <div class="kat-count">157 artikel</div>
+    </a>
+    <a href="#" class="kat-card">
+      <div class="kat-icon">س</div>
+      <div class="kat-name">Sirah Nabawiyah</div>
+      <div class="kat-count">89 artikel</div>
+    </a>
+    <a href="#" class="kat-card">
+      <div class="kat-icon">أ</div>
+      <div class="kat-name">Adab & Akhlaq</div>
+      <div class="kat-count">211 artikel</div>
+    </a>
+  </div>
+
+  <!-- ARTIKEL TERBARU -->
+  <div class="articles-section">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Pilihan Redaksi</div>
+        <div class="section-title" style="margin-bottom:0;">Artikel Unggulan</div>
+      </div>
+      <a href="#" class="see-all">Semua Artikel →</a>
+    </div>
+    <div class="articles-grid">
+      <div class="article-card featured">
+        <div class="card-img">
+          <div class="card-img-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+          <span class="card-badge">Pilihan Redaksi</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-tag">Tafsir</span>
+            <span class="card-date">5 Juni 2026</span>
+          </div>
+          <div class="card-title">Tafsir Surah Al-Insyirah: Sesungguhnya Bersama Kesulitan Ada Kemudahan</div>
+          <div class="card-excerpt">Kajian mendalam mengenai makna dan hikmah Surah Al-Insyirah yang menjadi pegangan hidup seorang muslim di tengah berbagai ujian dan cobaan kehidupan.</div>
+          <div class="card-footer">
+            <div class="card-author">
+              <div class="author-avatar">US</div>
+              <span class="author-name">Ustadz Syamsul Arifin</span>
+            </div>
+            <span class="card-read">⏱ 8 menit baca</span>
+          </div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="card-img" style="background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 100%);">
+          <div class="card-img-icon">ح</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-tag">Hadits</span>
+            <span class="card-date">3 Juni 2026</span>
+          </div>
+          <div class="card-title">Keutamaan Mencari Ilmu dalam Hadits Rasulullah ﷺ</div>
+          <div class="card-excerpt">Kompilasi hadits-hadits shahih tentang keutamaan orang yang menuntut ilmu dan derajatnya di sisi Allah.</div>
+          <div class="card-footer">
+            <div class="card-author">
+              <div class="author-avatar">AN</div>
+              <span class="author-name">Ust. Ahmad Nashir</span>
+            </div>
+            <span class="card-read">⏱ 5 menit</span>
+          </div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="card-img" style="background: linear-gradient(135deg, #533AB7 0%, #7F77DD 100%);">
+          <div class="card-img-icon">ف</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-tag">Fiqih</span>
+            <span class="card-date">1 Juni 2026</span>
+          </div>
+          <div class="card-title">Hukum Transaksi Digital dalam Pandangan Fiqih Kontemporer</div>
+          <div class="card-excerpt">Pembahasan hukum Islam terkait transaksi digital, dompet elektronik, dan aset kripto dari sudut pandang ulama.</div>
+          <div class="card-footer">
+            <div class="card-author">
+              <div class="author-avatar">FK</div>
+              <span class="author-name">Dr. Fauzan Karim</span>
+            </div>
+            <span class="card-read">⏱ 11 menit</span>
+          </div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="card-img" style="background: linear-gradient(135deg, #3C3489 0%, #AFA9EC 100%);">
+          <div class="card-img-icon">ع</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-tag">Aqidah</span>
+            <span class="card-date">29 Mei 2026</span>
+          </div>
+          <div class="card-title">Mengenal Asma'ul Husna dan Implikasinya dalam Kehidupan</div>
+          <div class="card-excerpt">Menelaah 99 nama Allah yang mulia dan bagaimana memahaminya bisa mengubah cara pandang kita terhadap hidup.</div>
+          <div class="card-footer">
+            <div class="card-author">
+              <div class="author-avatar">IM</div>
+              <span class="author-name">Ust. Irfan Maulana</span>
+            </div>
+            <span class="card-read">⏱ 9 menit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JADWAL KAJIAN -->
+  <div class="kajian-section">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Agenda Terkini</div>
+        <div class="section-title" style="margin-bottom:0;">Jadwal Kajian</div>
+      </div>
+      <a href="#" class="see-all">Lihat Semua →</a>
+    </div>
+    <div class="kajian-grid">
+      <div class="kajian-card live">
+        <div class="kajian-num">01</div>
+        <div class="kajian-body">
+          <div class="kajian-label"><span class="live-dot">Sedang Live</span></div>
+          <div class="kajian-title">Kajian Aqidah Ahlussunnah Wal Jama'ah</div>
+          <div class="kajian-info">
+            <span>Ustadz Hasan Al-Basyir</span>
+            <span>•</span>
+            <span>Malam ini · 20.00 WIB</span>
+          </div>
+        </div>
+      </div>
+      <div class="kajian-card">
+        <div class="kajian-num">02</div>
+        <div class="kajian-body">
+          <div class="kajian-label">Besok · Sabtu</div>
+          <div class="kajian-title">Fiqih Muamalah Kontemporer — Seri 5</div>
+          <div class="kajian-info">
+            <span>Dr. Fauzan Karim</span>
+            <span>•</span>
+            <span>09.00–11.00 WIB · Online</span>
+          </div>
+        </div>
+      </div>
+      <div class="kajian-card">
+        <div class="kajian-num">03</div>
+        <div class="kajian-body">
+          <div class="kajian-label">Ahad, 8 Juni 2026</div>
+          <div class="kajian-title">Tafsir Maudhui: Tema-tema Besar dalam Al-Qur'an</div>
+          <div class="kajian-info">
+            <span>Prof. Ridwan Hakim</span>
+            <span>•</span>
+            <span>14.00–16.00 WIB · Hybrid</span>
+          </div>
+        </div>
+      </div>
+      <div class="kajian-card">
+        <div class="kajian-num">04</div>
+        <div class="kajian-body">
+          <div class="kajian-label">Senin, 9 Juni 2026</div>
+          <div class="kajian-title">Adab Berinteraksi di Media Sosial Perspektif Islam</div>
+          <div class="kajian-info">
+            <span>Ust. Ahmad Nashir</span>
+            <span>•</span>
+            <span>19.30 WIB · Live Streaming</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <div style="position:relative; z-index:1;">
+      <div class="nl-arabic">اِقْرَأْ بِاسْمِ رَبِّكَ</div>
+      <div class="nl-title">Terima Ilmu Setiap Hari</div>
+      <div class="nl-desc">Daftar ke buletin kami dan dapatkan ringkasan kajian, hadits harian, dan jadwal kajian langsung di kotak masukmu.</div>
+    </div>
+    <div class="nl-form" style="position:relative; z-index:1;">
+      <input type="email" class="nl-input" placeholder="email@contoh.com">
+      <button class="nl-submit">Langganan →</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">ن</div>
+          <div>
+            <span class="logo-text">Nur Ilmu</span>
+          </div>
+        </div>
+        <div class="footer-tagline">Platform kajian Islam dan artikel edukasi terpercaya untuk umat Muslim Indonesia.</div>
+        <div class="footer-arabic">وَفَوْقَ كُلِّ ذِي عِلْمٍ عَلِيمٌ</div>
+      </div>
+      <div class="footer-col">
+        <h4>Kajian</h4>
+        <ul>
+          <li><a href="#">Tafsir Al-Qur'an</a></li>
+          <li><a href="#">Hadits Shahih</a></li>
+          <li><a href="#">Fiqih Ibadah</a></li>
+          <li><a href="#">Aqidah Tauhid</a></li>
+          <li><a href="#">Sirah Nabi</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Belajar</h4>
+        <ul>
+          <li><a href="#">Kursus Online</a></li>
+          <li><a href="#">Video Ceramah</a></li>
+          <li><a href="#">E-Book Gratis</a></li>
+          <li><a href="#">Podcast Kajian</a></li>
+          <li><a href="#">Jadwal Live</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Tentang Kami</h4>
+        <ul>
+          <li><a href="#">Visi & Misi</a></li>
+          <li><a href="#">Tim Pengajar</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+          <li><a href="#">Hubungi Kami</a></li>
+          <li><a href="#">Donasi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Nur Ilmu. Dibuat dengan niat lillahi ta'ala.</span>
+      <div class="footer-langs">
+        <button class="lang-btn active">ID</button>
+        <button class="lang-btn">AR</button>
+        <button class="lang-btn">EN</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
